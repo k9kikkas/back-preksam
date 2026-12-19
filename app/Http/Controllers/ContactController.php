@@ -19,18 +19,17 @@ class ContactController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'string', 'email', 'max:255'],
-            'subject' => ['required', 'string', 'max:160'],
             'message' => ['required', 'string', 'max:5000'],
         ], [
             'name.required' => 'Palun täida nimi.',
             'email.required' => 'Palun täida e-posti aadress.',
             'email.email' => 'Palun sisesta kehtiv e-posti aadress.',
-            'subject.required' => 'Palun täida teema.',
             'message.required' => 'Palun kirjuta sõnum.',
         ]);
 
         ContactMessage::create([
             ...$validated,
+            'subject' => 'Kontaktivorm',
             'user_id' => $request->user()?->id,
         ]);
 

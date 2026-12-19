@@ -4,40 +4,72 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Programmid') · Programmid</title>
+    <title>@yield('title', 'Cosmos Planetaarium')</title>
     <link rel="stylesheet" href="{{ asset('css/site.css') }}">
     <link rel="stylesheet" href="{{ asset('css/forms.css') }}">
 </head>
 <body>
     <header class="site-header">
-        <a class="brand" href="{{ route('home') }}">Programmid</a>
-        <nav aria-label="Põhinavigatsioon">
+        <a class="brand" href="{{ route('home') }}" aria-label="Cosmos Planetaarium – avaleht">
+            <img src="{{ asset('images/cosmos-logo.svg') }}" alt="Cosmos Planetaarium">
+        </a>
+        <nav class="primary-nav" aria-label="Põhinavigatsioon">
+            <a href="{{ route('home') }}">Avaleht</a>
             <a href="{{ route('programs.index') }}">Programmid</a>
+            <a href="{{ route('programs.featured') }}">Detailleht</a>
             <a href="{{ route('contact.create') }}">Kontakt</a>
+            <a href="{{ route('tickets.index') }}">Piletid</a>
+        </nav>
+        <div class="account-nav">
             @auth
                 @if (auth()->user()->role === 'admin')
                     <a href="{{ route('admin.programs.index') }}">Admin</a>
                 @endif
-                <span class="nav-user">{{ auth()->user()->username }}</span>
-                <form method="POST" action="{{ route('logout') }}" class="nav-form">
+                <span>{{ auth()->user()->username }}</span>
+                <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button class="link-button" type="submit">Logi välja</button>
+                    <button class="nav-button" type="submit">Logi välja</button>
                 </form>
             @else
                 <a href="{{ route('login') }}">Logi sisse</a>
                 <a href="{{ route('register') }}">Loo konto</a>
             @endauth
-        </nav>
+        </div>
     </header>
 
-    <main class="container">
-        @if (session('status'))
-            <div class="notice" role="status">{{ session('status') }}</div>
-        @endif
+    @if (session('status'))
+        <div class="global-status" role="status">{{ session('status') }}</div>
+    @endif
+    <main>
         @yield('content')
     </main>
 
-    <footer class="site-footer">&copy; {{ date('Y') }} Programmid</footer>
+    <footer class="site-footer">
+        <div class="footer-main">
+            <section>
+                <h2>Kontakt</h2>
+                <p class="footer-line"><span aria-hidden="true">⌖</span><span>Põhja pst 29,<br>10415 Tallinn</span></p>
+                <p class="footer-line"><span aria-hidden="true">✉</span><a href="mailto:info@cosmos.ee">info@cosmos.ee</a></p>
+                <p class="footer-line"><span aria-hidden="true">☎</span><a href="tel:+3726196078">619 6078</a></p>
+                <p class="footer-line"><span aria-hidden="true">◎</span><a href="https://www.instagram.com/cosmos_planetarium/">@cosmos_planetarium</a></p>
+            </section>
+            <section>
+                <h2>Avatud</h2>
+                <p>E–R&nbsp; 10:00–19:00<br>L–P&nbsp; 10:00–17:00</p>
+                <p>24.12 suletud<br>1.01 suletud</p>
+            </section>
+        </div>
+        <div class="footer-bottom">
+            <span>Cosmos Planetaarium OÜ kõik õigused kaitstud</span>
+            <nav aria-label="Jaluse navigatsioon">
+                <a href="{{ route('home') }}">Avaleht</a>
+                <a href="{{ route('programs.index') }}">Programmid</a>
+                <a href="{{ route('programs.featured') }}">Detailleht</a>
+                <a href="{{ route('contact.create') }}">Kontakt</a>
+                <a href="{{ route('tickets.index') }}">Piletid</a>
+            </nav>
+        </div>
+    </footer>
     <script src="{{ asset('js/contact-validation.js') }}" defer></script>
 </body>
 </html>

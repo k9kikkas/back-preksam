@@ -1,37 +1,26 @@
 @extends('layouts.site')
 
-@section('title', 'Programmid')
+@section('title', 'Programmid · Cosmos Planetaarium')
 
 @section('content')
-    <div class="page-heading">
-        <p class="eyebrow">Tule osalema</p>
-        <h1>Programmid</h1>
-    </div>
-
-    @if ($programs->isEmpty())
-        <div class="panel"><p>Programme pole veel lisatud.</p></div>
-    @else
-        <div class="program-grid">
-            @foreach ($programs as $program)
-                <article class="program-card">
-                    @if ($program->images)
-                        <img src="{{ Storage::disk('public')->url($program->images[0]) }}" alt="{{ $program->name }}" class="program-image">
-                    @else
-                        <div class="image-placeholder" aria-hidden="true">Programm</div>
-                    @endif
-                    <div class="program-body">
-                        <h2>{{ $program->name }}</h2>
-                        <p>{{ $program->description }}</p>
-                        <dl class="program-details">
-                            <div><dt>Kuupäev</dt><dd>{{ $program->date->format('d.m.Y') }}</dd></div>
-                            <div><dt>Kestus</dt><dd>{{ $program->duration }}</dd></div>
-                            <div><dt>Vanusepiirang</dt><dd>{{ $program->age_restriction }}</dd></div>
-                            <div><dt>Hind</dt><dd>{{ number_format((float) $program->price, 2, ',', ' ') }} €</dd></div>
-                        </dl>
-                    </div>
-                </article>
-            @endforeach
-        </div>
-        <div class="pagination">{{ $programs->links() }}</div>
-    @endif
+    <section class="simple-page-heading"><h1>Programmid</h1></section>
+    <section class="program-list-section">
+        <nav class="program-filters" aria-label="Filtreeri programme">
+            <a class="{{ $filter === 'adult' ? 'active' : '' }}" href="{{ route('programs.index', ['filter' => 'adult']) }}">18+</a>
+            <a class="{{ $filter === 'family' ? 'active' : '' }}" href="{{ route('programs.index', ['filter' => 'family']) }}">Kogu pere</a>
+            <a class="{{ $filter === 'free' ? 'active' : '' }}" href="{{ route('programs.index', ['filter' => 'free']) }}">Tasuta</a>
+            <a class="{{ $filter === 'paid' ? 'active' : '' }}" href="{{ route('programs.index', ['filter' => 'paid']) }}">Tasulised</a>
+            <a class="{{ $filter === 'all' ? 'active' : '' }}" href="{{ route('programs.index') }}">Kõik</a>
+        </nav>
+        @if ($programs->isEmpty())
+            <div class="empty-programs"><p>Valitud filtriga programme ei leitud.</p><a href="{{ route('programs.index') }}">Näita kõiki programme</a></div>
+        @else
+            <div class="program-grid listing-grid">
+                @foreach ($programs as $program)
+                    @include('programs.card', ['program' => $program])
+                @endforeach
+            </div>
+            <div class="pagination">{{ $programs->links() }}</div>
+        @endif
+    </section>
 @endsection

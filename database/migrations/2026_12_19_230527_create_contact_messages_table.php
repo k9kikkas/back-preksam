@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
             $table->string('name');
             $table->string('email');
-            $table->string('subject');
+            $table->string('subject')->default('Kontaktivorm');
             $table->text('message');
             $table->timestamps();
         });
