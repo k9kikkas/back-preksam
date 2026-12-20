@@ -48,10 +48,10 @@
         <div class="footer-main">
             <section>
                 <h2>Kontakt</h2>
-                <p class="footer-line"><span aria-hidden="true">⌖</span><span>Põhja pst 29,<br>10415 Tallinn</span></p>
-                <p class="footer-line"><span aria-hidden="true">✉</span><a href="mailto:info@cosmos.ee">info@cosmos.ee</a></p>
-                <p class="footer-line"><span aria-hidden="true">☎</span><a href="tel:+3726196078">619 6078</a></p>
-                <p class="footer-line"><span aria-hidden="true">◎</span><a href="https://www.instagram.com/cosmos_planetarium/">@cosmos_planetarium</a></p>
+                <p class="footer-line"><img class="footer-icon" src="{{ asset('images/location-pin.svg') }}" alt="" aria-hidden="true"><span>Põhja pst 29,<br>10415 Tallinn</span></p>
+                <p class="footer-line"><img class="footer-icon" src="{{ asset('images/envelope.svg') }}" alt="" aria-hidden="true"><a href="mailto:info@cosmos.ee">info@cosmos.ee</a></p>
+                <p class="footer-line"><img class="footer-icon" src="{{ asset('images/telephone.svg') }}" alt="" aria-hidden="true"><a href="tel:+3726196078">619 6078</a></p>
+                <p class="footer-line"><img class="footer-icon" src="{{ asset('images/instagram.svg') }}" alt="" aria-hidden="true"><a href="https://www.instagram.com/cosmos_planetarium/">@cosmos_planetarium</a></p>
             </section>
             <section>
                 <h2>Avatud</h2>

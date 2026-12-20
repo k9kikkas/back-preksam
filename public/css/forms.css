@@ -1,3 +1,5 @@
 .notice-error{border-color:#fca5a5;background:#fef2f2;color:#991b1b}.notice-error ul{margin:8px 0 0;padding-left:22px}
 .client-error{margin-top:0}
 .map-callout strong{font-family:var(--display-font);font-weight:400}
+.mascot-image{height:auto;max-height:440px;object-fit:contain;object-position:center;background:transparent}
+.footer-line>img.footer-icon{display:block;width:24px;height:24px;flex:0 0 24px;margin-top:3px;object-fit:contain}

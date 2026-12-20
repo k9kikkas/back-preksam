@@ -23,7 +23,7 @@
             <h3>Veenus: kosmonaut-rebane</h3>
             <p>Meie rebane Veenus kutsub sind kaasa avastusretkele tähtede sekka.</p>
         </div>
-        <img class="mascot-image" src="{{ asset('images/fox.jpg') }}" alt="Rebane lumisel maastikul">
+        <img class="mascot-image" src="{{ asset('images/fox-cosmonaut.png') }}" alt="Veenus, Cosmosi kosmonaut-rebane">
     </section>
 
     <section class="home-programs section-muted">
