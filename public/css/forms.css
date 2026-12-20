@@ -16,4 +16,8 @@
 body{font-family:var(--body-font);font-weight:700}
 .home-about h2,.mascot-copy h3,.program-card-body h3,.detail-heading h2,.footer-main h2{font-family:"Outfit",sans-serif;font-weight:700}
 .faq-section summary,.ticket-table h2{font-family:"Outfit",sans-serif;font-weight:700}
-.ticket-table h2{left:auto;width:auto;margin:0 -4.35% 22px}
+.ticket-table{padding:0 0 34px}
+.ticket-table h2{position:static;left:auto;width:auto;margin:0 0 22px}
+.ticket-content{padding:0 4%}
+.map-link{display:inline-block;margin-top:20px;padding:7px 12px;border-radius:20px;background:var(--gold);color:white;text-decoration:none;font-weight:700}
+.map-link:hover,.footer-main a:hover{text-decoration:underline;text-underline-offset:4px}
