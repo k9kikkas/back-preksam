@@ -16,7 +16,7 @@
         <nav class="primary-nav" aria-label="Põhinavigatsioon">
             <a href="{{ route('home') }}">Avaleht</a>
             <a href="{{ route('programs.index') }}">Programmid</a>
-            <a href="{{ route('programs.featured') }}">Detailleht</a>
+            <a href="{{ route('programs.details') }}">Detailleht</a>
             <a href="{{ route('contact.create') }}">Kontakt</a>
             <a href="{{ route('tickets.index') }}">Piletid</a>
         </nav>
@@ -64,7 +64,7 @@
             <nav aria-label="Jaluse navigatsioon">
                 <a href="{{ route('home') }}">Avaleht</a>
                 <a href="{{ route('programs.index') }}">Programmid</a>
-                <a href="{{ route('programs.featured') }}">Detailleht</a>
+                <a href="{{ route('programs.details') }}">Detailleht</a>
                 <a href="{{ route('contact.create') }}">Kontakt</a>
                 <a href="{{ route('tickets.index') }}">Piletid</a>
             </nav>

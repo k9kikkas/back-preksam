@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Program;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -30,15 +29,11 @@ class ProgramController extends Controller
         ]);
     }
 
-    public function featured(): View|RedirectResponse
+    public function detailsIndex(): View
     {
-        $program = Program::query()->orderBy('date')->first();
-
-        if ($program === null) {
-            return view('programs.featured-empty');
-        }
-
-        return redirect()->route('programs.show', $program);
+        return view('programs.details-index', [
+            'programs' => Program::query()->orderBy('date')->get(),
+        ]);
     }
 
     public function show(Program $program): View
