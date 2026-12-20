@@ -52,7 +52,7 @@
     <a class="map-banner" href="https://maps.google.com/?q=P%C3%B5hja+puiestee+29%2C+Tallinn" target="_blank" rel="noopener noreferrer" aria-label="Ava asukoht Google Mapsis">
         <img src="{{ asset('images/map.png') }}" alt="Cosmos Planetaariumi asukoha kaart Tallinnas">
         <span class="map-callout"><strong>Astu läbi!</strong><span>Ava Google Maps →</span></span>
-        <span class="map-pin">Cosmos<br><b>●</b></span>
+        <span class="map-pin"><span>Cosmos</span><i class="map-pin-mark" aria-hidden="true"></i></span>
     </a>
     <div class="gold-divider" aria-hidden="true"></div>
 @endsection
