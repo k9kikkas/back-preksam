@@ -7,7 +7,7 @@
         </div>
         <div class="program-card-body">
             <h3>{{ $program->name }}</h3>
-            <p>{{ \Illuminate\Support\Str::limit($program->description, 90) }}</p>
+            <p class="program-card-description">{{ $program->description }}</p>
             <div class="card-meta"><span>{{ $program->date->format('d.m.Y') }}</span><strong>{{ number_format((float) $program->price, 2, ',', ' ') }} €</strong></div>
         </div>
     </a>

@@ -3,3 +3,5 @@
 .map-callout strong{font-family:var(--display-font);font-weight:400}
 .mascot-image{height:auto;max-height:440px;object-fit:contain;object-position:center;background:transparent}
 .footer-line>img.footer-icon{display:block;width:24px;height:24px;flex:0 0 24px;margin-top:3px;object-fit:contain}
+.program-card-description{display:-webkit-box;overflow:hidden;text-overflow:ellipsis;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow-wrap:anywhere}
+.detail-description{overflow-wrap:anywhere;word-break:normal}
